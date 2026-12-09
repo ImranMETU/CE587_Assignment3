@@ -1,0 +1,961 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec,setspace,indentfirst,titlesec}
+\setmainfont{Times New Roman}
+\setstretch{1.07}
+\titleformat{\section}{\normalfont\fontsize{16}{19}\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\fontsize{16}{19}\bfseries}{}{0pt}{}
+\titlespacing{\section}{0pt}{12pt}{6pt}
+\titlespacing{\subsection}{0pt}{12pt}{6pt}
+\usepackage{amsmath,graphicx,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0.25in}
+\setlength{\parskip}{12pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\topline}{\noindent{\small\bfseries CE 587 Structural Optimization}\par\smallskip
+\noindent\rule{\linewidth}{0.5pt}\par}
+\newcommand{\parttitle}[1]{\section*{#1}}
+
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\summarybox}[1]{\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}\par\smallskip}
+\fancyhf{}
+\fancyhead[L]{CE587 Homework 3}
+\fancyhead[R]{Imran Shahriar - 2735835}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{CE587 Homework 3}
+  \fancyhead[R]{Imran Shahriar - 2735835}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \fancyfoot[C]{\thepage}
+}
+\pagestyle{fancy}
+\begin{document}
+\hypersetup{pageanchor=false}
+\newgeometry{margin=1in}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \setlength{\parskip}{0pt}
+  \begin{flushright}{\large 22/12/2026\par}\end{flushright}
+  \vspace*{0.5cm}
+  \begin{center}
+    \includegraphics[width=0.42\textwidth]{figures/metu_logo.jpg}\par
+    \vspace{0.7cm}
+    {\huge CE587 Homework 3\par}
+    \vspace{0.3cm}
+    {\Large Structural Optimization\par}
+    \vspace{0.45cm}
+    {\Large Fall Semester 2026--2027\par}
+  \end{center}
+  \vspace{1.0cm}
+  \noindent
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedright
+    {\Large\textbf{Submitted By}\par}
+    \vspace{0.3cm}
+    {\large Imran Shahriar\par}
+    \vspace{0.2cm}
+    {\large 2735835\par}
+    \vspace{0.2cm}
+    {\large MSc. in Structural Engineering\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \raggedleft
+    {\Large\textbf{Submitted To}\par}
+    \vspace{0.3cm}
+    {\large Prof. Dr. O\u{g}uzhan Hasan\c{c}ebi\par}
+    \vspace{0.2cm}
+    {\large Department of Civil Engineering\par}
+    \vspace{0.2cm}
+    {\large Middle East Technical University\par}
+  \end{minipage}
+  \vfill
+  \begin{center}
+    {\large Project files and source code\par}
+    \vspace{0.15cm}
+    \href{https://github.com/ImranMETU/CE587_Assignment3}{\textcolor{blue}{github.com/ImranMETU/CE587\_Assignment3}}
+  \end{center}
+\end{titlepage}
+\restoregeometry
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+\parttitle{Introduction}
+
+The assignment considers a closed-end, thin-walled cylindrical pressure
+vessel that must hold at least \(25\unit{m^3}\) of gas at an internal
+pressure of \(3.5\unit{MPa}\). The design objective is to minimize the
+total steel mass of the cylindrical shell and the two end plates.
+
+\begin{center}
+\includegraphics[width=0.88\linewidth]{figures/pressure_vessel_diagram.png}\\[5pt]
+{\small\textbf{Figure 1.} Longitudinal section and cross-section of the
+pressure vessel. Source: CE 587 Homework 3 handout.}
+\end{center}
+
+The design variables are the mean shell radius \(R\) and the radial
+wall thickness \(t\), as marked in Figure 1. The end plates have a fixed
+thickness of \(3\unit{cm}\). This report treats the marked \(8.0\unit{m}\)
+dimension as the clear internal length and models each end plate as a
+full disk extending to the outer radius.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Design requirement & Limit\\
+\midrule
+Gas capacity & At least \(25\unit{m^3}\)\\
+Hoop stress at \(P=3.5\unit{MPa}\) & At most \(210\unit{MPa}\)\\
+Hoop strain at \(P=3.5\unit{MPa}\) & At most \(0.001\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A larger radius creates more space for the gas and raises the hoop stress
+and strain at a fixed thickness. Increasing the wall thickness reduces
+both hoop quantities and adds steel mass. The given material properties
+are \(\rho=7{,}850\unit{kg/m^3}\), \(E=210{,}000\unit{MPa}\), and
+\(\nu=0.30\).
+
+Parts A--E formulate the problem and apply the graphical method, the
+Kuhn--Tucker conditions, sequential linear programming, and the quadratic
+penalty method with steepest descent.
+
+
+
+
+\clearpage
+\begingroup
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\parttitle{Q1. Constrained Optimization Formulation}
+\summarybox{\textbf{Minimum-mass design.} \(R^*=1.00573684\unit{m}\),
+\(t^*=16.76228069\unit{mm}\), and \(m^*=8{,}173.84\unit{kg}\).
+The volume and hoop stress limits are active.}
+\sub{Design Variables and Vessel Geometry}
+Let \(R\) denote the mean radius and \(t\) the radial thickness of the cylindrical
+shell. The sketch is modeled with a clear internal length of \(L=8\unit{m}\).
+The two end plates are modeled as full disks extending to the outer radius.
+Their fixed axial thickness is \(h=3\unit{cm}=0.03\unit{m}\). The shell and
+both plates use the given density \(\rho=7{,}850\unit{kg/m^3}\).
+
+By definition, \(R=(r_o+r_i)/2\) and \(t=r_o-r_i\), where \(r_i\) and \(r_o\)
+are the inner and outer radii. Solving these two equations gives
+\[
+r_i=R-\frac t2,\qquad r_o=R+\frac t2.
+\]
+Use \(t>0\) and \(R-t/2>0\) to retain a positive wall thickness and internal radius.
+
+\sub{Shell and End-Plate Volumes}
+The cross-section of the shell is an annulus. Its area is
+\begin{align*}
+A_{\rm shell}
+&=\pi r_o^2-\pi r_i^2\\
+&=\pi\left[(R+t/2)^2-(R-t/2)^2\right]\\
+&=\pi\left[(R^2+Rt+t^2/4)-(R^2-Rt+t^2/4)\right]
+=2\pi Rt.
+\end{align*}
+Multiplying by the shell length gives \(V_{\rm shell}=2\pi LRt\). Each
+end plate has area \(\pi r_o^2\) and volume \(\pi h r_o^2\), so
+\(V_{\rm plates}=2\pi h(R+t/2)^2\).
+
+\sub{Mass Objective Function}
+The gas capacity is the separate internal volume. For mass, sum only the
+material volumes and multiply by the steel density:
+\begin{align*}
+m(R,t)&=\rho(V_{\rm shell}+V_{\rm plates})
+=\rho\pi\left[2LRt+2h(R+t/2)^2\right]\\
+&=\underbrace{7{,}850\pi(16Rt)}_{\text{shell mass}}+
+  \underbrace{7{,}850\pi\bigl[0.06(R+t/2)^2\bigr]}_{\text{two end plates}}.
+\end{align*}
+The terms inside the square brackets in the material-volume expression
+have units of \(\mathrm{m^3}\). Multiplication by
+\(\rho\) gives the objective in kilograms.
+
+
+
+\sub{Gas Volume Constraint}
+The gas occupies a cylinder of radius \(r_i\) and length \(L\), so
+\(V=\pi L(R-t/2)^2\). The minimum capacity is \(25\unit{m^3}\):
+\[
+ V\ge25
+ \quad\Longleftrightarrow\quad
+ g_V=25-8\pi(R-t/2)^2\le0.
+\]
+The minus sign in this residual reflects the minimum requirement.
+
+\sub{Hoop Stress and Strain Constraints}
+Use \(P=3.5\unit{MPa}\), \(E=210{,}000\unit{MPa}=210\unit{GPa}\), and
+\(\nu=0.30\). The factor \(R/t\) is dimensionless. Using MPa for both
+\(P\) and \(E\) gives hoop stress in MPa and dimensionless hoop strain.
+From the specified thin-wall relations,
+\begin{align*}
+\sigma_c&=\frac{PR}{t}=\frac{3.5R}{t},&
+g_\sigma&=\frac{3.5R}{t}-210\le0,\\
+\varepsilon_c&=\frac{PR(2-\nu)}{2Et}
+=\frac{3.5(1.7)R}{420{,}000t},&
+g_\varepsilon&=\frac{5.95R}{420{,}000t}-0.001\le0.
+\end{align*}
+A strain limit of \(0.001\) corresponds to a \(0.1\%\) change in circumference
+under the given pressure. As a consistency check,
+\[
+\varepsilon_c=\frac{2-\nu}{2E}\,\sigma_c.
+\]
+At the allowable hoop stress of \(210\unit{MPa}\),
+\(\varepsilon_c=1.7(210)/(420{,}000)=0.000850\), which satisfies the strain limit.
+
+\sub{Constrained Model and Initial Design}
+Minimize \(m(R,t)\) on \(t>0\) and \(R-t/2>0\), subject to \(g_V\le0\),
+\(g_\sigma\le0\), and \(g_\varepsilon\le0\). The bounded design region used in Q2 also imposes \(0.1\le R\le2.0\unit{m}\) and \(0.001\le t\le0.040\unit{m}\).
+
+At the Q4 initial design \((R,t)=(1.5,0.018)\unit{m}\),
+\(r_i=1.491\unit{m}\) and \(r_o=1.509\unit{m}\). Direct substitution gives
+\begin{align*}
+m_{\rm shell}&=7{,}850\pi(16)(1.5)(0.018)=10{,}653.769\unit{kg},\\
+m_{\rm plates}&=7{,}850\pi(0.06)(1.509)^2=3{,}369.374\unit{kg},\\
+m&=14{,}023.143\unit{kg},&
+V&=8\pi(1.491)^2=55.872120\unit{m^3},\\
+\sigma_c&=\frac{3.5(1.5)}{0.018}=291.666667\unit{MPa},&
+\varepsilon_c&=\frac{5.95(1.5)}{420{,}000(0.018)}=0.001180556.
+\end{align*}
+The initial design passes the capacity requirement and violates both mechanical limits.
+
+
+\clearpage
+\parttitle{Q2. Graphical Method}
+\sub{Constraint Boundaries and Feasible Region}
+Put \(R\) on the horizontal axis and \(t\) on the vertical axis. Use the
+given ranges \(0.1\le R\le2.0\) m and \(0.001\le t\le0.040\) m.
+Take the positive square root of the volume inequality because \(r_i>0\).
+For stress and strain, multiply by \(t>0\) before rearranging:
+\begin{align*}
+8\pi(R-t/2)^2\ge25
+&\iff R-t/2\ge a
+\iff R\ge a+\tfrac12t,\\ &\quad a=\sqrt{\frac{25}{8\pi}}=0.997355701\unit{m},\\
+3.5R/t\le210
+&\iff 3.5R\le210t
+\iff t\ge R/60,\\
+5.95R/(420{,}000t)\le0.001
+&\iff 5.95R\le420t
+\iff t\ge 17R/1200.
+\end{align*}
+The feasible region is to the right of the volume boundary and above both
+mechanical lines. Since \(1/60=20/1200>17/1200\), the stress line is above the
+strain line at every positive \(R\). In the given plot window, the feasible
+region is bounded by the volume line, the stress line, and the upper
+plot limits. The figure displays \(t\) in millimetres, multiplying the
+calculated values in metres by \(1{,}000\).
+
+\sub{Constant-Mass Contours}
+For a selected mass \(M\), expand \(m(R,t)=M\):
+\begin{align*}
+M/(\rho\pi)
+&=2LRt+2h(R^2+Rt+t^2/4)\\
+&=\tfrac h2t^2+(2L+2h)Rt+2hR^2.
+\end{align*}
+At a specified \(R\), let \(B=(2L+2h)R\) and
+\(Z=M/(\rho\pi)-2hR^2\). Then \((h/2)t^2+Bt-Z=0\) and the thickness
+on the positive branch is
+\[
+t=\frac{-B+\sqrt{B^2+2hZ}}{h}
+  =\frac{2Z}{B+\sqrt{B^2+2hZ}}.
+\]
+The second expression follows by multiplying the numerator and denominator
+by \(B+\sqrt{B^2+2hZ}\). Use it to fill the chart data table.
+For example, at \(R=1.000\unit{m}\) and \(M=8{,}000\unit{kg}\),
+\(B=16.06\) and \(Z=8{,}000/(7{,}850\pi)-0.06\), giving
+\(t=0.01646253\unit{m}=16.46253\unit{mm}\).
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$R$ (m) & $t$ at 8,000 kg (mm) & $t$ at 8,173.84 kg (mm) & $t$ at 8,500 kg (mm)\\
+\midrule
+0.985000 & 16.82615 & 17.27173 & 18.10775\\
+1.000000 & 16.46253 & 16.90143 & 17.72491\\
+1.005737 & 16.32588 & 16.76228 & 17.58107\\
+1.020000 & 15.99177 & 16.42207 & 17.22940\\
+1.040000 & 15.53625 & 15.95827 & 16.75008\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+
+Plot the constraint boundaries together with the equal-mass contours. For
+\(R,t>0\), mass grows as either coordinate increases with the other fixed.
+At a fixed \(R\), a lower contour therefore represents a smaller mass.
+The \(8{,}500\unit{kg}\) curve enters the feasible region, whereas the
+\(8{,}000\unit{kg}\) curve lies outside it. The intermediate contact contour
+meets the corner formed by the volume and stress boundaries.
+
+\begin{center}
+\includegraphics[width=0.93\linewidth]{figures/Q2_graphical_solution.png}\\[-1pt]
+{\small\textbf{Figure 2.} Full graphical search and an enlarged view of the optimum.}
+\end{center}
+
+\sub{Intersection of the Volume and Stress Boundaries}
+At contact, \(R=a+t/2\) and \(t=R/60\). Substitute \(t\) into the volume boundary:
+\begin{align*}
+R=a+\frac{R}{120}
+&\ \Longrightarrow\ \frac{119}{120}R=a,\\
+R^*&=\frac{120a}{119}=1.005736841\unit{m},\\
+t^*&=\frac{R^*}{60}=\frac{2a}{119}=0.01676228069\unit{m}.
+\end{align*}
+The corresponding outer radius is \(R^*+t^*/2=1.014117982\unit{m}\).
+The final design checks are
+\begin{align*}
+r_i^*&=a, & V^*&=8\pi a^2=25.000000\unit{m^3},\\
+\sigma_c^*&=3.5(60)=210.000000\unit{MPa},&
+\varepsilon_c^*&=5.95(60)/420{,}000=0.000850,\\
+m^*&=7{,}850\pi\left[16R^*t^*+0.06(R^*+t^*/2)^2\right]\\ &\quad
+=8{,}173.838138\unit{kg}.
+\end{align*}
+The contact point lies in the prescribed graph window and satisfies all three inequalities.
+
+
+\clearpage
+\parttitle{Q3. Lagrange Multipliers and Kuhn--Tucker Conditions}
+\sub{Lagrangian and Kuhn--Tucker Conditions}
+Use the original Q1 residuals, keeping the stress equation in MPa. Put
+\(u=R-t/2\), \(v=R+t/2\), and \(k_\varepsilon=P(2-\nu)/(2E)\).
+Define
+\[
+\mathcal L=m+\lambda_Vg_V+\lambda_\sigma g_\sigma+
+\lambda_\varepsilon g_\varepsilon.
+\]
+The KKT conditions are stationarity \(\nabla_{R,t}\mathcal L=0\), primal
+feasibility \(g_i\le0\), dual feasibility \(\lambda_i\ge0\), and
+complementary slackness \(\lambda_i g_i=0\) for each inequality.
+The candidate satisfies the strict physical domain conditions \(t>0\)
+and \(u>0\), so neither physical domain boundary enters the stationarity system.
+
+\sub{Mass Gradient}
+Since \(\partial v/\partial R=1\) and \(\partial v/\partial t=1/2\),
+\begin{align*}
+m_R&=\rho\pi\left[2Lt+2h(2v)(1)\right]
+=\rho\pi(2Lt+4hv),\\
+m_t&=\rho\pi\left[2LR+2h(2v)(1/2)\right]
+=\rho\pi(2LR+2hv).
+\end{align*}
+
+\sub{Constraint Gradients and Stationarity}
+The volume residual is \(25-\pi Lu^2\). The derivatives of \(u\) are
+\(\partial u/\partial R=1\) and \(\partial u/\partial t=-1/2\), giving
+\begin{align*}
+g_{V,R}&=-\pi L(2u)(1)=-2\pi Lu,&
+g_{V,t}&=-\pi L(2u)(-1/2)=\pi Lu.
+\end{align*}
+Write the mechanical residuals as \(PRt^{-1}-210\) and
+\(k_\varepsilon Rt^{-1}-0.001\). Since \(\partial (t^{-1})/\partial t=-t^{-2}\),
+\begin{align*}
+g_{\sigma,R}&=P/t,& g_{\sigma,t}&=-PR/t^2,\\
+g_{\varepsilon,R}&=k_\varepsilon/t,& g_{\varepsilon,t}&=-k_\varepsilon R/t^2.
+\end{align*}
+The two stationarity equations are then
+\begin{align*}
+m_R-2\pi Lu\,\lambda_V+\frac P t\lambda_\sigma+
+\frac{k_\varepsilon}{t}\lambda_\varepsilon&=0,\\
+m_t+\pi Lu\,\lambda_V-\frac{PR}{t^2}\lambda_\sigma-
+\frac{k_\varepsilon R}{t^2}\lambda_\varepsilon&=0.
+\end{align*}
+
+
+
+\sub{Active Constraints}
+Every stress-feasible design has
+\(\varepsilon_c=(2-\nu)\sigma_c/(2E)\le0.000850<0.001\).
+The strain constraint is therefore slack and \(\lambda_\varepsilon=0\).
+For positive \(R,t\), both mass derivatives are positive. If the volume
+constraint were slack, then \(\lambda_V=0\) and the \(R\)-stationarity
+equation would have only \(m_R>0\) and the nonnegative stress term.
+If the stress constraint were slack, then \(\lambda_\sigma=0\) and the
+\(t\)-stationarity equation would have only \(m_t>0\) and the nonnegative
+volume term. Thus both volume and stress must be active at a KKT point.
+Their intersection gives the Q2 candidate.
+
+\sub{Lagrange Multipliers}
+At the candidate, set
+\(A=2\pi Lu\), \(B=P/t\), and \(D=PR/t^2\). Using the formulas on the
+previous page, the coefficients are
+\begin{align*}
+&A=50.13256549,\qquad B=208.80213528,\qquad D=12{,}528.12811661,\\
+&(m_R,m_t)=(9{,}615.28914481,\,398{,}348.28368947).
+\end{align*}
+The equations are \(A\lambda_V-B\lambda_\sigma=m_R\) and
+\(D\lambda_\sigma-(A/2)\lambda_V=m_t\).
+The first gives \(\lambda_V=(m_R+B\lambda_\sigma)/A\).
+Substituting that result into the second gives
+\[
+(D-B/2)\lambda_\sigma=m_t+\frac{m_R}{2},
+\qquad
+\lambda_\sigma=\frac{m_t+m_R/2}{D-B/2}=32.45048178.
+\]
+Back substitution gives \(\lambda_V=326.95352553\). Both values are
+positive and \(\lambda_\varepsilon=0\). The multipliers correspond to
+the unscaled Q1 residuals.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Constraint & Residual & Multiplier & Product $\lambda_i g_i$\\
+\midrule
+Gas volume & 0 & 326.953526 & 0\\
+Hoop stress & 0 & 32.450482 & 0\\
+Hoop strain & $-0.000150$ & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Global Minimum}
+Any feasible design has \(t\ge R/60\). At the same \(R\), reducing \(t\)
+to \(R/60\) reduces \(m\) because \(m_t>0\), increases \(u=R-t/2\) and
+therefore the available volume, and leaves both mechanical limits satisfied.
+Along \(t=R/60\),
+\[
+m(R,R/60)=\rho\pi R^2\left[\frac{2L}{60}
+       +2h\left(1+\frac1{120}\right)^2\right],
+\]
+which grows with \(R>0\). Volume on this line imposes
+\(R\ge120a/119\). The smallest such \(R\) is the KKT candidate, so it
+is the global minimizer.
+
+
+\endgroup
+\clearpage
+\parttitle{Q4. Sequential Linear Programming}
+\sub{Initial Design and Move Limits}
+Use \(x_0=(R_0,t_0)=(1.5,0.018)\unit{m}\).
+At an iterate \(x_k=(R_k,t_k)\), solve for changes
+\(d=(d_R,d_t)\) in metres and set \(x_{k+1}=x_k+d\).
+The move limits are \(-0.5\le d_R\le0.5\) and
+\(-0.01\le d_t\le0.01\).
+
+\sub{Linearized Objective and Constraints}
+The first-order Taylor expressions around \(x_k\) are
+\[
+m(x_k+d)\approx m(x_k)+m_Rd_R+m_td_t,\qquad
+g_i(x_k+d)\approx g_i(x_k)+g_{i,R}d_R+g_{i,t}d_t.
+\]
+Use the derivatives from Q3, evaluated at the current design.
+Since \(m(x_k)\) is constant within the subproblem, minimize the predicted
+change \(\Delta m_{\rm lin}=m_Rd_R+m_td_t\).
+Write every linear inequality in the form
+\(a_jd_R+b_jd_t\le c_j\):
+\begin{center}\small
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Row $j$ & Constraint & $a_j$ & $b_j$ & $c_j$\\
+\midrule
+1 & Gas volume & $g_{V,R}$ & $g_{V,t}$ & $-g_V$\\
+2 & Hoop stress & $g_{\sigma,R}$ & $g_{\sigma,t}$ & $-g_\sigma$\\
+3 & Hoop strain & $g_{\varepsilon,R}$ & $g_{\varepsilon,t}$ & $-g_\varepsilon$\\
+4 & Positive radius move & 1 & 0 & 0.5\\
+5 & Negative radius move & $-1$ & 0 & 0.5\\
+6 & Positive thickness move & 0 & 1 & 0.01\\
+7 & Negative thickness move & 0 & $-1$ & 0.01\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Linear Programming Subproblem}
+For each pair \(j,\ell\), set the two inequalities to equality and form
+\(\Delta=a_jb_\ell-a_\ell b_j\).
+If \(\Delta=0\) the pair gives no unique corner. Otherwise, eliminating
+\(d_t\) and \(d_R\), respectively, gives
+\[
+d_R=\frac{c_jb_\ell-c_\ell b_j}{\Delta},\qquad
+d_t=\frac{a_jc_\ell-a_\ell c_j}{\Delta}.
+\]
+Test each intersection against all seven inequalities and compare
+\(\Delta m_{\rm lin}\) at the feasible corners. Enumeration implements
+the same corner test as the graphical solution of the LP.
+The tables below use unrounded coefficients internally and display
+rounded values.
+
+\sub{Feasibility and Termination Criteria}
+At the new design, recalculate \(m,V,\sigma_c,\varepsilon_c\) with Q1.
+Use the specified threshold \(10^{-2}\) on the maximum relative step
+\(\eta_k=\max(|d_R|/R_k,\ |d_t|/t_k)\).
+As an additional stopping requirement, this report checks the original nonlinear constraints.
+Accept the first iterate with \(\eta_k\le10^{-2}\) and feasible original
+constraints. If either test fails, rebuild the linear program at the
+new design.
+
+
+\begingroup\setlength{\parskip}{12pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\sub{Iteration 1}
+Start at \(x_0=(1.50000000000,\,0.01800000000)\unit{m}\).
+At this design,
+\begin{align*}
+u&=1.49100000000\unit{m}, &v&=1.50900000000\unit{m},\\
+V&=55.872119503\unit{m^3}, &\sigma_c&=291.666666667\unit{MPa},\\
+\varepsilon_c&=0.001180555556, &m&=14023.143310\unit{kg}.
+\end{align*}
+The objective change is
+\(\Delta m_{\rm lin}=11568.217513\,d_R+594108.908357\,d_t\).
+Rows 4--7 retain the same move limits. The updated physical rows are:
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Row & $a_j$ & $b_j$ & $c_j=-g_j(x_0)$\\
+\midrule
+1 & -74.94583434404 & 37.47291717202 & 30.87211950348\\
+2 & 194.44444444444 & -16203.70370370371 & -81.66666666667\\
+3 & 0.00078703704 & -0.06558641975 & -0.00018055556\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Feasible Corners}
+
+For rows 1 and 2, the determinant and both numerators are
+\begin{align*}
+\Delta&=(-74.94583434)(-16{,}203.70370370)-(194.44444444)(37.47291717)\\
+&=1{,}207{,}113.692976,\\
+c_1b_2-c_2b_1&=(30.87211950)(-16{,}203.70370370)
+ -(-81.66666667)(37.47291717)\\
+&=-497{,}182.388904,\\
+a_1c_2-a_2c_1&=(-74.94583434)(-81.66666667)
+ -(194.44444444)(30.87211950)\\
+&=117.664346.
+\end{align*}
+Dividing each numerator by \(\Delta\) gives the first table entry.
+Rows 1 and 2 hold at equality, and substituting the step into row 3
+leaves positive slack \(c_3-a_3d_R-b_3d_t\approx0.000150\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rows at equality & $d_R$ (m) & $d_t$ (m) & $\Delta m_{\rm lin}$ (kg)\\
+\midrule
+1 and 2 & -0.41187701854 & 0.00009747578 & -4706.77171\\
+1 and 6 & -0.40692575643 & 0.01000000000 & 1233.68342\\
+2 and 6 & 0.41333333333 & 0.01000000000 & 10722.61899\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smallest predicted mass change is \(-4706.771711\unit{kg}\),
+from the intersection of rows 1 and 2.
+
+\sub{Design Update and Constraint Residuals}
+With \(d_R=-4.1187702\times 10^{-1}\) and \(d_t=9.7475777\times 10^{-5}\) m,
+\begin{align*}
+R_1&=1.50000000000+(-4.1187702\times 10^{-1})=1.08812298146\unit{m},\\
+t_1&=0.01800000000+(9.7475777\times 10^{-5})=0.01809747578\unit{m},\\
+\eta_0&=\max\!\left(\frac{|d_R|}{R_0},\frac{|d_t|}{t_0}\right)
+=2.745847\times 10^{-1}.
+\end{align*}
+The nonlinear model gives \(V=29.264594627\unit{m^3}\),
+\(\sigma_c=210.439869180\unit{MPa}\), \(\varepsilon_c=0.000851780423\),
+and \(m=9551.489021\unit{kg}\).
+The actual volume passes, but the stress is \(0.439869\unit{MPa}\)
+above the limit. The relative step also exceeds \(0.01\), so rebuild the LP.
+\par\endgroup
+
+
+\sub{Iteration 2}
+Start at \(x_1=(1.08812298146,\,0.01809747578)\unit{m}\).
+At this design,
+\begin{align*}
+u&=1.07907424357\unit{m}, &v&=1.09717171935\unit{m},\\
+V&=29.264594627\unit{m^3}, &\sigma_c&=210.439869180\unit{MPa},\\
+\varepsilon_c&=0.000851780423, &m&=9551.489021\unit{kg}.
+\end{align*}
+The objective change is
+\(\Delta m_{\rm lin}=10387.923407\,d_R+430979.433268\,d_t\).
+Rows 4--7 retain the same move limits. The updated physical rows are:
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Row & $a_j$ & $b_j$ & $c_j=-g_j(x_1)$\\
+\midrule
+1 & -54.24018746042 & 27.12009373021 & 4.26459462746\\
+2 & 193.39713687317 & -11628.13376667556 & -0.43986917993\\
+3 & 0.00078279793 & -0.04706625572 & 0.00014821958\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Feasible Corners}
+
+Using rows 1 and 2, the determinant is \(\Delta=625467.206840\).
+Substitution into the corner formulas gives the first table entry.
+The remaining table entries are the other intersections satisfying all
+seven linear inequalities.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rows at equality & $d_R$ (m) & $d_t$ (m) & $\Delta m_{\rm lin}$ (kg)\\
+\midrule
+1 and 2 & -0.07926450332 & -0.00128048568 & -1375.25658\\
+1 and 6 & -0.07362426048 & 0.01000000000 & 3544.99115\\
+2 and 4 & 0.50000000000 & 0.00835374270 & 8794.25300\\
+4 and 6 & 0.50000000000 & 0.01000000000 & 9503.75604\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smallest predicted mass change is \(-1375.256584\unit{kg}\),
+from the intersection of rows 1 and 2.
+
+\sub{Design Update and Constraint Residuals}
+With \(d_R=-7.9264503\times 10^{-2}\) and \(d_t=-1.2804857\times 10^{-3}\) m,
+\begin{align*}
+R_2&=1.08812298146+(-7.9264503\times 10^{-2})=1.00885847813\unit{m},\\
+t_2&=0.01809747578+(-1.2804857\times 10^{-3})=0.01681699009\unit{m},\\
+\eta_1&=\max\!\left(\frac{|d_R|}{R_1},\frac{|d_t|}{t_1}\right)
+=7.284517\times 10^{-2}.
+\end{align*}
+The nonlinear model gives \(V=25.155364935\unit{m^3}\),
+\(\sigma_c=209.966507313\unit{MPa}\), \(\varepsilon_c=0.000849864434\),
+and \(m=8225.729037\unit{kg}\).
+All three original constraints are satisfied. The radius change gives
+the maximum relative step, about \(0.072845\), so the step test requires
+another iteration.
+
+
+\sub{Iteration 3}
+Start at \(x_2=(1.00885847813,\,0.01681699009)\unit{m}\).
+At this design,
+\begin{align*}
+u&=1.00044998309\unit{m}, &v&=1.01726697318\unit{m},\\
+V&=25.155364935\unit{m^3}, &\sigma_c&=209.966507313\unit{MPa},\\
+\varepsilon_c&=0.000849864434, &m&=8225.729037\unit{kg}.
+\end{align*}
+The objective change is
+\(\Delta m_{\rm lin}=9646.195666\,d_R+399584.691267\,d_t\).
+Rows 4--7 retain the same move limits. The updated physical rows are:
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Row & $a_j$ & $b_j$ & $c_j=-g_j(x_2)$\\
+\midrule
+1 & -50.28810107445 & 25.14405053722 & 0.15536493473\\
+2 & 208.12285554766 & -12485.37973466386 & 0.03349268713\\
+3 & 0.00084240203 & -0.05053606083 & 0.00015013557\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Feasible Corners}
+
+Using rows 1 and 2, the determinant is \(\Delta=622632.986452\).
+Substitution into the corner formulas gives the first table entry.
+The remaining table entries are the other intersections satisfying all
+seven linear inequalities.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rows at equality & $d_R$ (m) & $d_t$ (m) & $\Delta m_{\rm lin}$ (kg)\\
+\midrule
+1 and 2 & -0.00311681583 & -0.00005463777 & -51.89783\\
+1 and 6 & 0.00191050305 & 0.01000000000 & 4014.27600\\
+2 and 4 & 0.50000000000 & 0.00833198007 & 8152.42952\\
+4 and 6 & 0.50000000000 & 0.01000000000 & 8818.94475\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smallest predicted mass change is \(-51.897832\unit{kg}\),
+from the intersection of rows 1 and 2.
+
+\sub{Design Update and Constraint Residuals}
+With \(d_R=-3.1168158\times 10^{-3}\) and \(d_t=-5.4637769\times 10^{-5}\) m,
+\begin{align*}
+R_3&=1.00885847813+(-3.1168158\times 10^{-3})=1.00574166230\unit{m},\\
+t_3&=0.01681699009+(-5.4637769\times 10^{-5})=0.01676235232\unit{m},\\
+\eta_2&=\max\!\left(\frac{|d_R|}{R_2},\frac{|d_t|}{t_2}\right)
+=3.248962\times 10^{-3}.
+\end{align*}
+The nonlinear model gives \(V=25.000239892\unit{m^3}\),
+\(\sigma_c=210.000109171\unit{MPa}\), \(\varepsilon_c=0.000850000442\),
+and \(m=8173.913029\unit{kg}\).
+The relative step is below \(0.01\). The actual stress is still
+\(0.000109171\unit{MPa}\) above the limit, so perform another update using
+the gradients at \(x_3\).
+
+
+\sub{Iteration 4}
+Start at \(x_3=(1.00574166230,\,0.01676235232)\unit{m}\).
+At this design,
+\begin{align*}
+u&=0.99736048614\unit{m}, &v&=1.01412283847\unit{m},\\
+V&=25.000239892\unit{m^3}, &\sigma_c&=210.000109171\unit{MPa},\\
+\varepsilon_c&=0.000850000442, &m&=8173.913029\unit{kg}.
+\end{align*}
+The objective change is
+\(\Delta m_{\rm lin}=9615.331784\,d_R+398350.193148\,d_t\).
+Rows 4--7 retain the same move limits. The updated physical rows are:
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Row & $a_j$ & $b_j$ & $c_j=-g_j(x_3)$\\
+\midrule
+1 & -50.13280601987 & 25.06640300993 & 0.00023989180\\
+2 & 208.80124294567 & -12528.08108961966 & -0.00010917118\\
+3 & 0.00084514789 & -0.05070889965 & 0.00014999956\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Feasible Corners}
+
+Using rows 1 and 2, the determinant is \(\Delta=622833.962962\).
+Substitution into the corner formulas gives the first table entry.
+The remaining table entries are the other intersections satisfying all
+seven linear inequalities.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rows at equality & $d_R$ (m) & $d_t$ (m) & $\Delta m_{\rm lin}$ (kg)\\
+\midrule
+1 and 2 & -0.00000482094 & -0.00000007163 & -0.07489\\
+1 and 6 & 0.00499521487 & 0.01000000000 & 4031.53258\\
+2 and 4 & 0.50000000000 & 0.00833333772 & 8127.25258\\
+4 and 6 & 0.50000000000 & 0.01000000000 & 8791.16782\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smallest predicted mass change is \(-0.074891\unit{kg}\),
+from the intersection of rows 1 and 2.
+
+\sub{Design Update and Constraint Residuals}
+With \(d_R=-4.8209435\times 10^{-6}\) and \(d_t=-7.1634899\times 10^{-8}\) m,
+\begin{align*}
+R_4&=1.00574166230+(-4.8209435\times 10^{-6})=1.00573684136\unit{m},\\
+t_4&=0.01676235232+(-7.1634899\times 10^{-8})=0.01676228069\unit{m},\\
+\eta_3&=\max\!\left(\frac{|d_R|}{R_3},\frac{|d_t|}{t_3}\right)
+=4.793421\times 10^{-6}.
+\end{align*}
+The nonlinear model gives \(V=25.000000001\unit{m^3}\),
+\(\sigma_c=210.000000000\unit{MPa}\), \(\varepsilon_c=0.000850000000\),
+and \(m=8173.838138\unit{kg}\).
+The relative step and feasibility checks both pass. The unrounded
+volume is about \(25.000000000575\unit{m^3}\), the stress is about
+\(209.999999999533\unit{MPa}\), and the strain is \(0.000850\).
+The algorithm accepts \(x_4\).
+
+
+\sub{Convergence}
+The table lists the original nonlinear model values, evaluated after each
+update. The relative step column refers to the update that generated that row.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $R$ (m) & $t$ (mm) & Mass (kg) & Volume (m$^3$) & Stress (MPa) & Rel.\ step\\
+\midrule
+0 & 1.50000000 & 18.00000 & 14,023.14 & 55.872120 & 291.666667 & --\\
+1 & 1.08812298 & 18.09748 & 9,551.49 & 29.264595 & 210.439869 & 0.27458468\\
+2 & 1.00885848 & 16.81699 & 8,225.73 & 25.155365 & 209.966507 & 0.07284517\\
+3 & 1.00574166 & 16.76235 & 8,173.91 & 25.000240 & 210.000109 & 0.00324896\\
+4 & 1.00573684 & 16.76228 & 8,173.84 & 25.000000 & 210.000000 & 0.00000479\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each LP, seven lines yield \(7(7-1)/2=21\) candidate pairs.
+The table specifies the disposition of every pair. A list of integers
+identifies the violated rows for a rejected intersection.
+\emph{Feasible} marks the intersections compared in the objective tables.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rows at equality & Iteration 1 & Iteration 2 & Iteration 3 & Iteration 4\\
+\midrule
+1 and 2 & Feasible & Feasible & Feasible & Feasible\\
+1 and 3 & 2 & 2 & 2 & 2\\
+1 and 4 & 6 & 6 & 6 & 6\\
+1 and 5 & 2, 3, 7 & 2, 3, 7 & 2, 3, 7 & 2, 3, 7\\
+1 and 6 & Feasible & Feasible & Feasible & Feasible\\
+1 and 7 & 2, 3 & 2, 3 & 2, 3 & 2, 3\\
+2 and 3 & Parallel & Parallel & Parallel & Parallel\\
+2 and 4 & 6 & Feasible & Feasible & Feasible\\
+2 and 5 & 1 & 1 & 1 & 1\\
+2 and 6 & Feasible & 4 & 4 & 4\\
+2 and 7 & 1, 5 & 1, 5 & 1, 5 & 1, 5\\
+3 and 4 & 2 & 2 & 2 & 2\\
+3 and 5 & 1, 2 & 1, 2, 7 & 1, 2, 7 & 1, 2, 7\\
+3 and 6 & 2, 4 & 2, 4 & 2, 4 & 2, 4\\
+3 and 7 & 1, 2, 5 & 1, 2 & 1, 2 & 1, 2\\
+4 and 5 & Parallel & Parallel & Parallel & Parallel\\
+4 and 6 & 2 & Feasible & Feasible & Feasible\\
+4 and 7 & 2, 3 & 2, 3 & 2, 3 & 2, 3\\
+5 and 6 & 1 & 1 & 1 & 1\\
+5 and 7 & 1, 2, 3 & 1, 2 & 1, 2 & 1, 2\\
+6 and 7 & Parallel & Parallel & Parallel & Parallel\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rows 2 and 3 have proportional left-hand sides because both hoop
+quantities are proportional to \(R/t\). Their limits are distinct.
+The positive and negative move-limit lines for the same variable are
+also parallel. These three row pairs give no unique intersection.
+
+
+\clearpage
+\parttitle{Q5. Quadratic Penalty and Steepest Descent}
+\sub{Normalized objective and constraints}
+Use the original engineering constraints in dimensionless form:
+\[
+g_V=1-\frac{V}{25},\qquad
+g_\sigma=\frac{\sigma_c}{210}-1,\qquad
+g_\varepsilon=\frac{\varepsilon_c}{0.001}-1.
+\]
+Let \(m_0=10(2\rho\pi L)(1\unit{m})(1/60\unit{m})
+\approx 65{,}764.01\unit{kg}\). This fixed scale makes the initial
+penalty weight comparable to the scaled mass. Minimizing \(m/m_0\)
+under the original constraints has the same solution as minimizing \(m\).
+With \(g_i^+=\max(0,g_i)\), minimize
+\[
+\Phi_r(x)=\frac{m(R,t)}{m_0}+r\sum_{i\in\{V,\sigma,\varepsilon\}}(g_i^+)^2,
+\qquad x=(R/(1\unit{m}),\,t/(1/60\unit{m})).
+\]
+The two coordinates have comparable magnitudes near the optimum. Let
+\(D=\mathrm{diag}(1,1/60)\) denote the numerical conversion from \(x\)
+to dimensions in metres. The gradient used in descent is
+\[
+\nabla_x\Phi_r = D^\mathsf{T}
+\left[\frac{\nabla_{R,t}m}{m_0}
++2r\sum_i g_i^+\nabla_{R,t}g_i\right].
+\]
+The normalized constraint gradients are the corresponding Q3 gradients
+divided by \(25\), \(210\), and \(0.001\). Squaring the positive part
+makes the penalty differentiable at \(g_i=0\).
+
+\sub{Steepest descent and penalty updates}
+Start from \((R,t)=(0.1,0.001)\unit{m}\) with \(r=0.1\).
+At each inner update, take \(d=-\nabla_x\Phi_r\). Try \(\alpha=1\)
+and halve it until the trial point obeys \(t>0\), \(R-t/2>0\), and
+\[
+\Phi_r(x+\alpha d)
+\le \Phi_r(x)-10^{-4}\alpha\|\nabla_x\Phi_r(x)\|_2^2.
+\]
+The physical guard prevents convergence to a design with a negative inner
+radius. The line search reduces the step when a full update fails to
+decrease the penalty sufficiently. End the inner loop at
+\(\|\nabla_x\Phi_r\|_2\le10^{-4}\) or 200 updates.
+If both the gradient norm and the largest positive normalized residual
+are at most \(10^{-4}\), stop. Otherwise multiply \(r\) by 10 and start
+the next stage at the current design. The residual test is an additional
+outer stopping rule.
+
+\sub{Numerical results}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(r\) & Updates & \(R\) (m) & \(t\) (mm) & Mass (kg) & \(\max_i g_i^+\) & \(\|\nabla_x\Phi_r\|_2\)\\
+\midrule
+0.1 & 146 & 0.676420 & 9.62982 & 3,256.94 & \(5.47\times 10^{-1}\) & \(9.59\times 10^{-5}\)\\
+1 & 29 & 0.974784 & 15.55359 & 7,410.97 & \(5.99\times 10^{-2}\) & \(9.18\times 10^{-5}\)\\
+10 & 30 & 1.002576 & 16.62486 & 8,088.89 & \(6.19\times 10^{-3}\) & \(8.50\times 10^{-5}\)\\
+100 & 18 & 1.005420 & 16.74834 & 8,165.24 & \(6.21\times 10^{-4}\) & \(1.90\times 10^{-5}\)\\
+1,000 & 18 & 1.005705 & 16.76088 & 8,172.98 & \(6.21\times 10^{-5}\) & \(5.51\times 10^{-5}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last iterate has \(V=24.998447\unit{m^3}\),
+\(\sigma_c=210.010873\unit{MPa}\), and \(\varepsilon_c=0.00085004\).
+The finite penalty permits small residuals at the specified tolerance.
+The resulting mass is \(0.86\unit{kg}\) below the feasible constrained
+minimum of \(8{,}173.84\unit{kg}\) because volume and stress still have small
+violations. Python runs the descent. The Excel \texttt{Q5 Penalty} sheet
+recalculates the mass, constraints, and penalty at each Python stage endpoint.
+
+\sub{Inner iterations}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{figures/Q5_penalty_history.png}\\[4pt]
+{\small\textbf{Figure 3.} Penalty objective and gradient norm after each
+accepted step at \(r=0.1\). The gradient norm first meets the tolerance at update 146.}
+\end{center}
+The gradient norm stays near \(10^{-2}\) for much of the run as steepest
+descent zigzags across a narrow valley. It then drops sharply and reaches
+the \(10^{-4}\) tolerance at update 146.
+\clearpage
+\parttitle{Parameters Used}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value\\
+\midrule
+Internal length \(L\), end-plate thickness \(h\) & \(8.0\unit{m}\), \(0.03\unit{m}\)\\
+Steel density \(\rho\) & \(7{,}850\unit{kg/m^3}\)\\
+Young's modulus \(E\), Poisson's ratio \(\nu\) & \(210{,}000\unit{MPa}\), \(0.30\)\\
+Pressure \(P\), required volume & \(3.5\unit{MPa}\), \(25\unit{m^3}\)\\
+Stress and strain limits & \(210\unit{MPa}\), \(0.001\)\\
+Graphical bounds on \(R\) and \(t\) & \(0.1\)--\(2.0\unit{m}\), \(0.001\)--\(0.040\unit{m}\)\\
+SLP start \((R,t)\) & \((1.5,0.018)\unit{m}\)\\
+SLP move limits for \(R,t\) & \(0.5\unit{m}\), \(0.01\unit{m}\)\\
+SLP relative step limit & \(10^{-2}\), with a separate feasibility check\\
+Penalty start \((R,t)\) & \((0.1,0.001)\unit{m}\)\\
+Initial penalty \(r\), multiplier \(c\) & \(0.1\), \(10\)\\
+Descent iteration limit & 200 updates per stage\\
+Gradient and positive-residual tolerances & \(10^{-4}\) each\\
+Line search & Initial step \(1\), reduction \(1/2\), Armijo coefficient \(10^{-4}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\small\textbf{Sources.} CE 587 Homework 3, Fall 2026--2027, problem statement and
+notes. Supporting calculations are in \texttt{CE587 Homework 3 Q1-Q5.xlsx}.
+The Q2 and Q5 graphics are generated in Matplotlib by the accompanying Python script.}
+
+\clearpage
+\parttitle{Excel and Python Results}
+\sub{Excel Implementation}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}
+\item \textbf{Q1 Model.} The trial-design inputs are \(R\) and \(t\). The sheet
+calculates \(r_i,r_o\), separately evaluates the shell mass and plate mass,
+and sums them. It evaluates \(V,\sigma_c,\varepsilon_c\) in the units
+used in the residuals and reports trial-design feasibility.
+\item \textbf{Q2 Graph.} A series of radii feeds the stress, strain, and
+constant-mass curves. A series of thicknesses feeds \(R=a+t/2\) for the
+volume boundary. Excel plots the curves as XY scatter series and outlines
+the feasible region. The Python plot in Figure~2 shades that region. Both
+show contact at the same corner.
+\item \textbf{Q3 KKT.} Excel evaluates the residuals and derivatives at
+the active-set intersection, solves the two-by-two stationarity system
+with the original residual scaling, and checks the multiplier signs
+and stationarity residuals.
+\item \textbf{Q4 SLP.} The workbook forms each \(a_j,b_j,c_j\) row,
+calculates all nonparallel boundary intersections, tests all seven
+inequalities, and selects the smallest feasible \(\Delta m_{\rm lin}\).
+It checks the relative step and original constraint residuals after
+each update. This calculation uses formulas in place of a Solver add-in.
+\item \textbf{Q5 Penalty.} Excel checks the constraints and penalty at the Python
+stage endpoints. The final mass is about \(0.01\%\) below the feasible
+minimum, with residual violations in volume and stress.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & $R$ (m) & $t$ (mm) & Mass (kg)\\
+\midrule
+Q2 Python graph and intersection & 1.00573684 & 16.76228069 & 8,173.84\\
+Q2 Excel graph and intersection & 1.00573684 & 16.76228069 & 8,173.84\\
+Q3 Excel KKT & 1.00573684 & 16.76228069 & 8,173.84\\
+Q4 Excel SLP, accepted update 4 & 1.00573684 & 16.76228069 & 8,173.84\\
+Q5 penalty approximation & 1.00570516 & 16.76088476 & 8,172.98\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Sensitivity to Vessel Geometry}
+The preceding results use the clear length and plate model stated in
+Q1. Their agreement checks the optimization methods on that model.
+Under a mean-radius geometry approximation, use \(V=\pi LR^2\) and
+plate volume \(2\pi h R^2\). Then \(R^*=\sqrt{25/(\pi L)}\) and
+\(t^*=R^*/60\), which give \(R^*=0.9974\unit{m}\) and \(m^*=8{,}013.54\unit{kg}\). The difference from \(8{,}173.84\unit{kg}\) follows from the change in the geometry model.
+If the \(8\unit{m}\) instead denotes the outside-to-outside length,
+the clear length is \(L=8-2(0.03)=7.94\unit m\). Keeping the inner
+and outer radii of Q1 gives
+\(R^*=\tfrac{120}{119}\sqrt{25/(\pi L)}\), \(t^*=R^*/60\),
+and \(m^*=8{,}185.34\unit{kg}\).
+The Excel and Python results above use the Q1 geometry throughout.
+
+\end{document}
