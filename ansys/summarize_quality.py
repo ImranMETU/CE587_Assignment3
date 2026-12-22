@@ -1,7 +1,15 @@
 from pathlib import Path
 import csv,re,numpy as np,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from independent_fea import read_mesh
+def read_mesh(path):
+    nodes={}; cells=[]
+    for line in path.read_text().splitlines():
+        if line.startswith("N,"):
+            _,n,x,y=line.split(","); nodes[int(n)]=(float(x),float(y))
+        elif line.startswith("EN,"):
+            cells.append([int(n) for n in line.split(",")[2:]])
+    ids=sorted(nodes); index={n:i for i,n in enumerate(ids)}
+    return np.array([nodes[n] for n in ids]),np.array([[index[n] for n in c] for c in cells]),None
 root=Path(__file__).resolve().parent
 out=[]
 for case in ("quality2","quality4","quality8"):

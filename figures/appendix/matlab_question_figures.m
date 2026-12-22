@@ -1,6 +1,6 @@
 % Plot analytical equations and saved MATLAB solver outputs.
 folder=fileparts(mfilename('fullpath'));
-validation=fullfile(folder,'..','..','validation');
+validation=fullfile(folder,'..','..');
 R=1.00573684134815; t=R/60; a=sqrt(25/(8*pi));
 mass=@(r,w) 7850*pi.*(16.*r.*w+0.06.*(r+w./2).^2);
 f=figure('Visible','off','Color','white','Position',[100 100 900 400]); tiledlayout(1,2);

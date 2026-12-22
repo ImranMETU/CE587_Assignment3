@@ -4,7 +4,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 out=Path(__file__).resolve().parent
-v=out.parents[1]/'validation'/'ansys'
+v=out.parents[1]/'ansys'
 m=np.genfromtxt(v/'mechanical_quality_comparison.csv',delimiter=',',names=True,dtype=None,encoding='utf8')
 fig,ax=plt.subplots(1,2,figsize=(8,3.5),layout='constrained')
 x=[2,4,8]

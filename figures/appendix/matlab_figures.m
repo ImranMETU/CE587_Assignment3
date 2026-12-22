@@ -1,6 +1,6 @@
 % Generate appendix figures from the saved MATLAB solver outputs.
 folder = fileparts(mfilename('fullpath'));
-validation = fullfile(folder,'..','..','validation');
+validation = fullfile(folder,'..','..');
 s = readmatrix(fullfile(validation,'matlab','slp.csv'));
 p = readmatrix(fullfile(validation,'matlab','penalty_stages.csv'));
 f = figure('Visible','off','Color','white','Position',[100 100 950 450]);

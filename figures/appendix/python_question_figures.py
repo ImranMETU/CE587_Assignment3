@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 out=Path(__file__).resolve().parent
 sys.path.insert(0,str(out.parents[1]))
 import ce587_hw3 as hw
-val=out.parents[2]/'HW3-validation'
+val=out.parents[1]
 def matrix(path):
     return np.loadtxt(path,delimiter=',',ndmin=2)
 def save(fig,name):
