@@ -246,18 +246,21 @@ def draw_graph(output_path):
     thicknesses_mm = np.linspace(1, 40, 750)
     radius_grid, thickness_grid = np.meshgrid(radii, thicknesses_mm / 1000)
 
-    figure, (full, detail) = plt.subplots(1, 2, figsize=(11, 5.2), layout="constrained")
+    figure, (full, detail) = plt.subplots(1, 2, figsize=(12, 6.4), layout="constrained")
     figure.suptitle("CE 587 Homework 3 - Graphical Method", fontsize=15)
     for axis in (full, detail):
         draw_boundaries(axis, radii, thicknesses_mm, optimum)
         draw_mass_contours(axis, radius_grid, thickness_grid, optimum)
         axis.set(xlabel="Mean radius R (m)", ylabel="Wall thickness t (mm)")
+        axis.tick_params(axis="both", labelsize=11)
+        axis.xaxis.label.set_size(12)
+        axis.yaxis.label.set_size(12)
         axis.grid(axis="y", color="0.88", linewidth=0.6)
         axis.set_axisbelow(True)
 
     full.set(title="Full search range", xlim=(0.1, 2.0), ylim=(1, 40))
     handles, labels = full.get_legend_handles_labels()
-    figure.legend(handles, labels, loc="outside lower center", fontsize=8.2, ncol=4)
+    figure.legend(handles, labels, loc="outside lower center", fontsize=11, ncol=4)
     detail.set(title="Near the optimum", xlim=(0.984, 1.042), ylim=(13.5, 18.5))
     detail.annotate(
         f"R = {optimum[0]:.5f} m\nt = {1000 * optimum[1]:.3f} mm",
@@ -285,21 +288,27 @@ def print_results():
 def draw_penalty_history(output_path):
     import matplotlib.pyplot as plt
 
-    history = []
-    initial = np.array([0.1, 0.001 / STRESS_SLOPE])
-    penalty_descent(initial, 0.1, history=history)
-    objective, norms = np.array(history).T
-    updates = np.arange(len(history))
-    fig, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.45), layout="constrained")
-    left.plot(updates, objective, color="black", linewidth=1.3)
-    left.set(xlabel="Inner update", ylabel="Penalty objective")
-    right.semilogy(updates, norms, color="black", linewidth=1.3)
-    right.axhline(1e-4, color="0.35", linestyle="--", label="Stopping tolerance")
-    right.legend(loc="upper right", fontsize=8)
-    right.set(xlabel="Inner update", ylabel="Gradient norm")
-    for axis in (left, right):
+    scale = np.array([1.0, STRESS_SLOPE])
+    design = np.array([0.1, 0.001]) / scale
+    histories = {}
+    for stage in range(5):
+        weight = 0.1 * 10**stage
+        history = []
+        design, _, _ = penalty_descent(design, weight, history=history)
+        if stage in (0, 2, 4):
+            histories[weight] = np.array(history)
+
+    fig, axes = plt.subplots(2, 3, figsize=(10.5, 5.2), layout="constrained")
+    for col, (weight, history) in enumerate(histories.items()):
+        updates = np.arange(len(history))
+        axes[0, col].plot(updates, history[:, 0], color="black")
+        axes[0, col].set(title=f"r = {weight:g}", ylabel="Penalty objective")
+        axes[1, col].semilogy(updates, history[:, 1], color="black")
+        axes[1, col].axhline(1e-4, color="0.4", linestyle="--", label="Tolerance")
+        axes[1, col].set(xlabel="Inner update", ylabel="Gradient norm")
+    axes[1, -1].legend(fontsize=8)
+    for axis in axes.flat:
         axis.grid(axis="y", color="0.88", linewidth=0.6)
-        axis.set_axisbelow(True)
     fig.savefig(output_path, dpi=220, facecolor="white")
     plt.close(fig)
 

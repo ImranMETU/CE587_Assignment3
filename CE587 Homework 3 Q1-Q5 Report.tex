@@ -199,8 +199,7 @@ g_\sigma&=\frac{3.5R}{t}-210\le0,\\
 =\frac{3.5(1.7)R}{420{,}000t},&
 g_\varepsilon&=\frac{5.95R}{420{,}000t}-0.001\le0.
 \end{align*}
-A \(0.1\%\) change in circumference was represented by a strain limit of \(0.001\)
-under the given pressure. As a consistency check,
+The strain limit of \(0.001\) corresponds to a 0.1\% change in circumference. The stress and strain were also checked using
 \[
 \varepsilon_c=\frac{2-\nu}{2E}\,\sigma_c.
 \]
@@ -264,8 +263,7 @@ At a specified \(R\), the following quantities were defined \(B=(2L+2h)R\) and
 t=\frac{-B+\sqrt{B^2+2hZ}}{h}
   =\frac{2Z}{B+\sqrt{B^2+2hZ}}.
 \]
-The second expression was obtained by multiplying the numerator and denominator
-by \(B+\sqrt{B^2+2hZ}\). It was used to fill the chart data table.
+The second expression follows by multiplying the numerator and denominator by \(B+\sqrt{B^2+2hZ}\). It was used to calculate the contour data.
 For example, at \(R=1.000\unit{m}\) and \(M=8{,}000\unit{kg}\),
 \(B=16.06\) and \(Z=8{,}000/(7{,}850\pi)-0.06\), giving
 \(t=0.01646253\unit{m}=16.46253\unit{mm}\).
@@ -289,7 +287,7 @@ $R$ (m) & $t$ at 8,000 kg (mm) & $t$ at 8,173.84 kg (mm) & $t$ at 8,500 kg (mm)\
 The constraint boundaries were plotted together with the equal-mass contours. For
 \(R,t>0\), mass grows as either coordinate increases with the other fixed.
 At a fixed \(R\), a smaller mass was therefore represented by a lower contour.
-The feasible region was entered by the \(8{,}500\unit{kg}\) curve, while the \(8{,}000\unit{kg}\) curve was located outside it. Contact with the corner formed by the volume and stress boundaries was obtained for the intermediate contour.
+The \(8{,}500\unit{kg}\) curve enters the feasible region; the \(8{,}000\unit{kg}\) curve does not. The intermediate contour touches the corner where the volume and stress boundaries meet.
 
 \begin{center}
 \includegraphics[width=0.93\linewidth]{figures/Q2_graphical_solution.png}\\[-1pt]
@@ -395,7 +393,7 @@ From the first equation, \(\lambda_V=(m_R+B\lambda_\sigma)/A\) was obtained. Thi
 \qquad
 \lambda_\sigma=\frac{m_t+m_R/2}{D-B/2}=32.45048178.
 \]
-By back substitution, the following was obtained \(\lambda_V=326.95352553\). Both values were positive, and \(\lambda_\varepsilon=0\) was obtained. The multipliers were associated with
+Back substitution gave \(\lambda_V=326.95352553\). Both multipliers were positive, and \(\lambda_\varepsilon=0\). The multipliers were associated with
 the unscaled Q1 residuals. Their units were kg/m$^3$ for volume and
 kg/MPa for stress. Locally, an increase of 1 m$^3$ in required volume was associated with an increase of about 327 kg in minimum mass. A 1 MPa relaxation of the stress limit was associated with a reduction of about 32 kg while the active set was unchanged.
 
@@ -429,7 +427,7 @@ An additional feasibility check was used as a stopping requirement. The handout 
 
 \sub{Initial Design and Move Limits}
 The initial design was \(x_0=(R_0,t_0)=(1.5,0.018)\unit{m}\).
-At each iterate \(x_k=(R_k,t_k)\), the changes \(d=(d_R,d_t)\) were obtained in metres and \(x_{k+1}=x_k+d\) was calculated.
+At each iterate \(x_k=(R_k,t_k)\), the LP supplied the change \(d=(d_R,d_t)\) in metres. The next design was \(x_{k+1}=x_k+d\).
 The move limits were \(-0.5\le d_R\le0.5\) and
 \(-0.01\le d_t\le0.01\).
 
@@ -468,7 +466,7 @@ If \(\Delta=0\), no unique corner was obtained. Otherwise, by eliminating \(d_t\
 d_R=\frac{c_jb_\ell-c_\ell b_j}{\Delta},\qquad
 d_t=\frac{a_jc_\ell-a_\ell c_j}{\Delta}.
 \]
-Each intersection was tested against all seven inequalities, and \(\Delta m_{\rm lin}\) was compared at the feasible corners. The same corner test as in the graphical LP solution was used.
+Each intersection was tested against all seven inequalities, and \(\Delta m_{\rm lin}\) was compared at the feasible corners. The feasible corner with the smallest predicted mass change was selected.
 Unrounded coefficients were used in the calculations, and rounded values were displayed in the tables.
 
 \sub{Feasibility and Termination Criteria}
@@ -574,9 +572,7 @@ Row & $a_j$ & $b_j$ & $c_j=-g_j(x_1)$\\
 \sub{Feasible Corners}
 
 Using rows 1 and 2, the determinant is \(\Delta=625467.206840\).
-The first table entry was obtained by substitution into the corner formulas.
-The other intersections satisfying all
-seven linear inequalities.
+The first row gives the intersection of rows 1 and 2. The remaining entries list the other intersections that satisfied all seven linear inequalities.
 
 \begin{center}\small
 \begin{tabular}{@{}lrrr@{}}
@@ -633,9 +629,7 @@ Row & $a_j$ & $b_j$ & $c_j=-g_j(x_2)$\\
 \sub{Feasible Corners}
 
 Using rows 1 and 2, the determinant is \(\Delta=622632.986452\).
-The first table entry was obtained by substitution into the corner formulas.
-The other intersections satisfying all
-seven linear inequalities.
+The first row gives the intersection of rows 1 and 2. The remaining entries list the other intersections that satisfied all seven linear inequalities.
 
 \begin{center}\small
 \begin{tabular}{@{}lrrr@{}}
@@ -694,9 +688,7 @@ Row & $a_j$ & $b_j$ & $c_j=-g_j(x_3)$\\
 \sub{Feasible Corners}
 
 Using rows 1 and 2, the determinant is \(\Delta=622833.962962\).
-The first table entry was obtained by substitution into the corner formulas.
-The other intersections satisfying all
-seven linear inequalities.
+The first row gives the intersection of rows 1 and 2. The remaining entries list the other intersections that satisfied all seven linear inequalities.
 
 \begin{center}\small
 \begin{tabular}{@{}lrrr@{}}
@@ -747,7 +739,7 @@ $k$ & $R$ (m) & $t$ (mm) & Mass (kg) & Volume (m$^3$) & Stress (MPa) & Rel.\ ste
 \end{center}
 \clearpage
 \parttitle{Q5. Quadratic Penalty and Steepest Descent}
-The penalty endpoint was approximate. The Python descent history was shown in Figure 3.
+Figure 3 shows the Python descent histories at selected penalty weights.
 
 \sub{Normalized objective and constraints}
 The original engineering constraints were expressed in dimensionless form
@@ -812,17 +804,14 @@ At the last iterate, the following values were obtained \(V=24.998447\unit{m^3}\
 Small residuals were permitted by the finite penalty at the specified tolerance.
 The resulting mass was \(0.86\unit{kg}\) below the feasible constrained
 minimum of \(8{,}173.84\unit{kg}\) because volume and stress still have small
-violations. The descent was run in Python. The Excel \texttt{Q5 Penalty} sheet
-recalculates the mass, constraints, and penalty at each Python stage endpoint.
+violations. The descent was run in Python. The Excel \texttt{Q5 Penalty} sheet recalculates the mass, constraints, and penalty at each Python stage endpoint.
 
 \sub{Inner iterations}
 \begin{center}
 \includegraphics[width=0.94\linewidth]{figures/Q5_penalty_history.png}\\[4pt]
-{\small\textbf{Figure 3.} Penalty objective and gradient norm after each
-accepted step at \(r=0.1\). The gradient norm first meets the tolerance at update 146.}
+{\small\textbf{Figure 3.} Penalty objective and gradient norm over inner updates for \(r=0.1,10,1000\). Each stage starts from the preceding stage endpoint.}
 \end{center}
-The gradient norm was observed near \(10^{-2}\) for much of the run as steepest descent was applied across a narrow valley. A sharp drop to
-the \(10^{-4}\) tolerance at update 146.
+At \(r=0.1\), the gradient norm stayed near \(10^{-2}\) for much of the run, then fell below \(10^{-4}\) at update 146. The later stages required fewer updates.
 \clearpage
 \parttitle{Parameters Used}
 \begin{center}\small
@@ -911,7 +900,7 @@ Wall elements & Hoop stress (MPa) & Hoop strain\\\midrule
 {\small\textbf{Figure A4.} Mechanical hoop stress contour on the fine mesh.
 The idealized end plate and junction were included in the contour.}
 \end{center}
-The stated pressure and elastic properties were used in the Mechanical model. Midspan symmetry and radial symmetry at the axis were imposed. Pressure was applied to the inner shell and cap face. High local stresses were produced at the sharp junction and were excluded from the shell membrane calculation in Q1--Q5.
+The stated pressure and elastic properties were used in the Mechanical model. Midspan symmetry and radial symmetry at the axis were imposed. Pressure was applied to the inner shell and cap face. The flat end plate can carry pressure through bending, which produces high stresses in a thin plate. The sharp shell--plate junction can also concentrate stress. The linear elastic peak depends on the junction idealization. The mesh results do not establish a converged physical peak stress. Neither effect is included in the shell membrane equations used in Q1--Q5.
 Selected designs were checked in Mechanical. A separate search using average FE stress yielded
 $R=1.005667\unit{m}$, $t=16.6227\unit{mm}$ and $8{,}117.55\unit{kg}$.
 Its analytical hoop stress is $211.75\unit{MPa}$, above the homework limit.
@@ -952,71 +941,25 @@ The calculation cells were captured from the
 The stage endpoints were obtained from the Python descent. These endpoints were evaluated using Excel formulas.
 
 \clearpage
-\parttitle{Appendix C. Question Plots}
-\sub{Q1. Formulation}
-Radius was varied at fixed shell thickness to show the changes in mass and capacity for the stated geometry.
+\parttitle{Appendix C. Selected Verification Plots}
+\sub{Python}
+The SLP trajectory was plotted to show the decrease in mass over the updates.
 \begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q1.png}\\[4pt]
-{\small\textbf{Figure C1a.} Python results for Q1.}
+\includegraphics[width=0.82\linewidth,height=0.27\textheight,keepaspectratio]{figures/appendix/python_q4.png}\\[4pt]
+{\small\textbf{Figure C1.} Python SLP mass and design trajectory.}
 \end{center}
+\sub{MATLAB}
+The penalty-stage mass and constraint violation were plotted from the MATLAB results.
 \begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q1.png}\\[4pt]
-{\small\textbf{Figure C1b.} MATLAB results for Q1.}
-\end{center}
-\clearpage
-\sub{Q2. Graphical Method}
-The reference design was obtained at the intersection of the volume and stress boundaries. The mass objective was represented by contours.
-\begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q2.png}\\[4pt]
-{\small\textbf{Figure C2a.} Python results for Q2.}
-\end{center}
-\begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q2.png}\\[4pt]
-{\small\textbf{Figure C2b.} MATLAB results for Q2.}
+\includegraphics[width=0.82\linewidth,height=0.27\textheight,keepaspectratio]{figures/appendix/matlab_q5.png}\\[4pt]
+{\small\textbf{Figure C2.} MATLAB penalty-stage results.}
 \end{center}
 \clearpage
-\sub{Q3. KKT Conditions}
-Positive volume and stress multipliers were obtained. The strain constraint was found to be slack, and its multiplier was set to zero.
+\sub{ANSYS}
+The mesh results were compared at the Q2 design. The midspan average changed little with refinement, while the end-region nodal peak remained sensitive to the model idealization.
 \begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q3.png}\\[4pt]
-{\small\textbf{Figure C3a.} Python results for Q3.}
+\includegraphics[width=0.88\linewidth]{figures/appendix/ansys_mesh.png}\\[4pt]
+{\small\textbf{Figure C3.} Midspan average hoop stress and end-region nodal peak by mesh.}
 \end{center}
-\begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q3.png}\\[4pt]
-{\small\textbf{Figure C3b.} MATLAB results for Q3.}
-\end{center}
-\clearpage
-\sub{Q4. Sequential Linear Programming}
-A reduction in mass was observed over the SLP updates. The design trajectory was seen to approach the active constraints.
-\begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q4.png}\\[4pt]
-{\small\textbf{Figure C4a.} Python results for Q4.}
-\end{center}
-\begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q4.png}\\[4pt]
-{\small\textbf{Figure C4b.} MATLAB results for Q4.}
-\end{center}
-\clearpage
-\sub{Q5. Quadratic Penalty}
-A reduction in the maximum normalized violation was observed as the penalty weight was increased. A small violation was retained at the final stage.
-\begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q5.png}\\[4pt]
-{\small\textbf{Figure C5a.} Python results for Q5.}
-\end{center}
-\begin{center}
-\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q5.png}\\[4pt]
-{\small\textbf{Figure C5b.} MATLAB results for Q5.}
-\end{center}
-\clearpage
-\sub{ANSYS shell response}
-The Q1 model and Q2 reference design were checked in Mechanical using a linear axisymmetric model. The shell response and mesh sensitivity were shown in these plots. Q3 multipliers, Q4 SLP updates and Q5 penalty iterations were obtained from the analytical optimization algorithms.
-\begin{center}
-\includegraphics[width=0.88\linewidth,height=0.28\textheight,keepaspectratio]{figures/appendix/ansys_wall.png}\\[4pt]
-{\small\textbf{Figure C6.} Through-wall hoop stress and strain at midspan on the fine mesh.}
-\end{center}
-\begin{center}
-\includegraphics[width=0.88\linewidth,height=0.28\textheight,keepaspectratio]{figures/appendix/ansys_mesh.png}\\[4pt]
-{\small\textbf{Figure C7.} Mesh sensitivity of midspan average stress and end-region nodal peak.}
-\end{center}
-Sensitivity of the end-region peak to the idealized sharp shell--cap junction was noted. The shell membrane response was described by the homework stress equation.
+
 \end{document}
