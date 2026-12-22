@@ -133,6 +133,8 @@ penalty method with steepest descent.
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{3pt}
 \parttitle{Q1. Constrained Optimization Formulation}
+The optimization uses the membrane hoop equations and a fixed 30 mm plate thickness. The geometric convention is stated below and is also used in the Mechanical check in Appendix A.
+
 \summarybox{\textbf{Minimum-mass design.} \(R^*=1.00573684\unit{m}\),
 \(t^*=16.76228069\unit{mm}\), and \(m^*=8{,}173.84\unit{kg}\).
 The volume and hoop stress limits are active.}
@@ -227,6 +229,8 @@ The initial design passes the capacity requirement and violates both mechanical 
 
 \clearpage
 \parttitle{Q2. Graphical Method}
+The feasible intersection is the reference design for the software comparisons in Appendix A. Mechanical evaluates the through-wall shell response at this design.
+
 \sub{Constraint Boundaries and Feasible Region}
 Put \(R\) on the horizontal axis and \(t\) on the vertical axis. Use the
 given ranges \(0.1\le R\le2.0\) m and \(0.001\le t\le0.040\) m.
@@ -320,6 +324,8 @@ The contact point lies in the prescribed graph window and satisfies all three in
 
 \clearpage
 \parttitle{Q3. Lagrange Multipliers and Kuhn--Tucker Conditions}
+The multiplier values use the residual scaling defined here. MATLAB and Excel reproduce the same active volume and stress constraints.
+
 \sub{Lagrangian and Kuhn--Tucker Conditions}
 Use the original Q1 residuals, keeping the stress equation in MPa. Put
 \(u=R-t/2\), \(v=R+t/2\), and \(k_\varepsilon=P(2-\nu)/(2E)\).
@@ -428,6 +434,8 @@ is the global minimizer.
 \endgroup
 \clearpage
 \parttitle{Q4. Sequential Linear Programming}
+The additional feasibility check is a stopping requirement used in this implementation. The handout step tolerance alone is first met at update 3.
+
 \sub{Initial Design and Move Limits}
 Use \(x_0=(R_0,t_0)=(1.5,0.018)\unit{m}\).
 At an iterate \(x_k=(R_k,t_k)\), solve for changes
@@ -799,6 +807,8 @@ also parallel. These three row pairs give no unique intersection.
 
 \clearpage
 \parttitle{Q5. Quadratic Penalty and Steepest Descent}
+The penalty endpoint is approximate. Figure 3 shows the Python descent history. Appendix A shows the MATLAB stage residuals and compares the feasible reference designs.
+
 \sub{Normalized objective and constraints}
 Use the original engineering constraints in dimensionless form:
 \[
@@ -902,7 +912,7 @@ Line search & Initial step \(1\), reduction \(1/2\), Armijo coefficient \(10^{-4
 
 {\small\textbf{Sources.} CE 587 Homework 3, Fall 2026--2027, problem statement and
 notes. Supporting calculations are in \texttt{CE587 Homework 3 Q1-Q5.xlsx}.
-The Q2 and Q5 graphics are generated in Matplotlib by the accompanying Python script.}
+The Python calculations and graphics use \texttt{ce587\_hw3.py}. MATLAB calculations use \texttt{validation/matlab/validate\_hw3.m}. Mechanical files and solver evidence are in \texttt{validation/ansys}. Appendix A compares the numerical checks.}
 
 \clearpage
 \parttitle{Excel and Python Results}
@@ -958,4 +968,188 @@ and outer radii of Q1 gives
 and \(m^*=8{,}185.34\unit{kg}\).
 The Excel and Python results above use the Q1 geometry throughout.
 
+\clearpage
+\parttitle{Appendix A. Numerical Validation}
+\label{app:validation}
+The original optimization uses the hoop stress and strain equations in Q1.
+Excel, Python and MATLAB reproduce the same feasible intersection. Mechanical
+checks the shell response at that design using a linear elastic axisymmetric
+model. The finite element averages and the membrane equations represent
+slightly different quantities.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Method & $R$ (m) & $t$ (mm) & Mass (kg)\\\midrule
+Excel & 1.005737 & 16.7623 & 8,173.84\\
+Python & 1.005737 & 16.7623 & 8,173.84\\
+MATLAB & 1.005737 & 16.7623 & 8,173.84\\
+\bottomrule\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=0.98\linewidth]{figures/appendix/excel_comparison.png}\\[4pt]
+{\small\textbf{Figure A1.} Excel Comparison worksheet, captured from the workbook.}
+\end{center}
+\sub{Iteration histories}
+Figure~3 shows the Python descent history. Figure~A2 shows the MATLAB
+SLP mass and penalty-stage residuals. The two implementations reproduce
+four SLP updates with the additional feasibility check and penalty-stage
+update counts of 146, 29, 30, 18 and 18.
+\begin{center}
+\includegraphics[width=0.90\linewidth]{figures/appendix/matlab_history.png}\\[4pt]
+{\small\textbf{Figure A2.} MATLAB SLP mass and penalty-stage residuals.}
+\end{center}
+
+\clearpage
+\sub{Mechanical shell check}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Validation parameter & Value \\\midrule
+MATLAB solver & SQP, analytic gradients, tolerance $10^{-10}$\\
+MATLAB step tolerance & $10^{-12}$\\
+Mechanical elements & PLANE182, axisymmetric, linear elastic\\
+Mesh layers & 2, 4, 8 (627, 2050, 7317 nodes)\\
+Boundary conditions & Midspan axial and axis radial symmetry\\
+Loading & 3.5 MPa on wetted shell and cap face\\
+\bottomrule\end{tabular}
+\end{center}
+
+At the Q2 design, the midspan through-wall average approaches
+$208.25\unit{MPa}$ and $0.000846635$ for hoop stress and strain. The
+homework membrane values are $210\unit{MPa}$ and $0.000850000$.
+The respective differences are $-0.83\%$ and $-0.40\%$. For a closed-end cylinder with inner radius $a$ and
+outer radius $b$, the Lamé hoop stress is
+$\sigma_\theta(r)=Pa^2(1+b^2/r^2)/(b^2-a^2)$.
+Its radial average is $Pa/(b-a)=208.25\unit{MPa}$ for this design.
+This agrees with the Mechanical midspan average. The inner-fibre analytical
+value is about $210.015\unit{MPa}$; nodal FE extrapolation can differ slightly.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}\toprule
+Wall elements & Hoop stress (MPa) & Hoop strain\\\midrule
+2 & 208.249992 & 0.00084663217\\
+4 & 208.249994 & 0.00084663460\\
+8 & 208.249996 & 0.00084663518\\\bottomrule\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=0.74\linewidth]{figures/appendix/ansys_hoop.png}\\[4pt]
+{\small\textbf{Figure A4.} Mechanical hoop stress contour on the fine mesh.
+The contour includes the idealized end plate and junction.}
+\end{center}
+The Mechanical model uses the stated pressure and elastic properties,
+midspan symmetry and radial symmetry at the axis. Pressure acts on the
+inner shell and cap face. The sharp junction produces high local stresses;
+these are outside the shell membrane calculation used in Q1--Q5.
+Mechanical checks selected designs and does not establish a new optimum for
+the homework equations. A separate search using average FE stress found
+$R=1.005667\unit{m}$, $t=16.6227\unit{mm}$ and $8{,}117.55\unit{kg}$.
+Its analytical hoop stress is $211.75\unit{MPa}$, above the homework limit.
+The original feasible optimum remains $8{,}173.84\unit{kg}$.
+
+\clearpage
+\parttitle{Appendix B. Excel Worksheets}
+The following figures are captures of the calculation cells in the
+\texttt{CE587 Homework 3 Q1-Q5.xlsx} workbook. The workbook was opened in
+Excel for these captures. The formulas remain available in the workbook.
+\begin{center}
+\includegraphics[width=0.98\linewidth]{figures/appendix/excel_q1.png}\\[4pt]
+{\small\textbf{Figure B1.} Q1 Model inputs and trial-design outputs.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.78\linewidth]{figures/appendix/excel_q2.png}\\[4pt]
+{\small\textbf{Figure B2.} Q2 Graph intersection and boundary parameters.}
+\end{center}
+\clearpage
+\sub{KKT and sequential linear programming}
+\begin{center}
+\includegraphics[width=\linewidth]{figures/appendix/excel_q3.png}\\[4pt]
+{\small\textbf{Figure B3.} Q3 KKT residuals, derivatives and multipliers.}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{figures/appendix/excel_q4.png}\\[4pt]
+{\small\textbf{Figure B4.} Q4 SLP summary and iteration calculations.}
+\end{center}
+\clearpage
+\sub{Quadratic penalty}
+\begin{center}
+\includegraphics[width=\linewidth]{figures/appendix/excel_q5.png}\\[4pt]
+{\small\textbf{Figure B5.} Q5 Penalty stage endpoints and calculated quantities.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.80\linewidth]{figures/appendix/excel_q5_residuals.png}\\[4pt]
+{\small\textbf{Figure B6.} Q5 normalized residuals and penalty calculations.}
+\end{center}
+The stage endpoints come from the Python descent. The worksheet evaluates
+these endpoints using Excel formulas.
+
+\clearpage
+\parttitle{Appendix C. Question Plots}
+\sub{Q1. Formulation}
+The plots vary radius at fixed shell thickness to show how mass and capacity change in the stated geometry.
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q1.png}\\[4pt]
+{\small\textbf{Figure C1a.} Python results for Q1.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q1.png}\\[4pt]
+{\small\textbf{Figure C1b.} MATLAB results for Q1.}
+\end{center}
+\clearpage
+\sub{Q2. Graphical Method}
+The intersection of the volume and stress boundaries gives the reference design. Contours show the mass objective.
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q2.png}\\[4pt]
+{\small\textbf{Figure C2a.} Python results for Q2.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q2.png}\\[4pt]
+{\small\textbf{Figure C2b.} MATLAB results for Q2.}
+\end{center}
+\clearpage
+\sub{Q3. KKT Conditions}
+The volume and stress multipliers are positive. The strain constraint has slack and its multiplier is zero.
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q3.png}\\[4pt]
+{\small\textbf{Figure C3a.} Python results for Q3.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q3.png}\\[4pt]
+{\small\textbf{Figure C3b.} MATLAB results for Q3.}
+\end{center}
+\clearpage
+\sub{Q4. Sequential Linear Programming}
+The mass falls over the SLP updates. The design trajectory approaches the active constraints.
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q4.png}\\[4pt]
+{\small\textbf{Figure C4a.} Python results for Q4.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q4.png}\\[4pt]
+{\small\textbf{Figure C4b.} MATLAB results for Q4.}
+\end{center}
+\clearpage
+\sub{Q5. Quadratic Penalty}
+Increasing the penalty weight reduces the maximum normalized violation. The final stage retains a small violation.
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/python_q5.png}\\[4pt]
+{\small\textbf{Figure C5a.} Python results for Q5.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.82\linewidth,height=0.30\textheight,keepaspectratio]{figures/appendix/matlab_q5.png}\\[4pt]
+{\small\textbf{Figure C5b.} MATLAB results for Q5.}
+\end{center}
+\clearpage
+\sub{ANSYS shell response}
+Mechanical checks the Q1 model and the Q2 reference design using a linear
+axisymmetric model. These plots show the shell response and mesh sensitivity.
+Q3 multipliers, Q4 SLP updates and Q5 penalty iterations belong to the
+analytical optimization algorithms and are not outputs of this Mechanical solve.
+\begin{center}
+\includegraphics[width=0.88\linewidth,height=0.28\textheight,keepaspectratio]{figures/appendix/ansys_wall.png}\\[4pt]
+{\small\textbf{Figure C6.} Through-wall hoop stress and strain at midspan on the fine mesh.}
+\end{center}
+\begin{center}
+\includegraphics[width=0.88\linewidth,height=0.28\textheight,keepaspectratio]{figures/appendix/ansys_mesh.png}\\[4pt]
+{\small\textbf{Figure C7.} Mesh sensitivity of midspan average stress and end-region nodal peak.}
+\end{center}
+The end-region peak is sensitive to the idealized sharp shell--cap junction.
+The homework stress equation describes the shell membrane response.
 \end{document}

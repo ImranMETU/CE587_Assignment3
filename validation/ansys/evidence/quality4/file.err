@@ -1,0 +1,8 @@
+/COM,ANSYS RELEASE 2027 R1           BUILD 27.1      UP20261109       23:10:09
+
+ *** WARNING ***                         ELAPSED TIME =       0.691   TIME= 23:10:10
+ Poisson's ratio NU set for material 1 deleted.                          
+
+ *** WARNING ***                         ELAPSED TIME =       0.699   TIME= 23:10:10
+ Element shape checking is currently inactive.  Issue SHPP,ON or         
+ SHPP,WARN to reactivate, if desired.                                    

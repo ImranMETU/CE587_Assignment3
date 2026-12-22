@@ -1,0 +1,399 @@
+
+ ANSYS LICENSE MANAGER ERROR:
+ Maximum licensed number of demo users already reached.
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       mech_2
+ License path:  C:\Users\Imran\AppData\Local\Temp\\3557d2ce-d5c7-42a4-81d5-cbc753ee28cc;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       mech_1
+ License path:  C:\Users\Imran\AppData\Local\Temp\\3557d2ce-d5c7-42a4-81d5-cbc753ee28cc;
+ FlexNet Licensing error:-5,357
+
+
+ ANSYS LICENSE MANAGER ERROR:
+ No such feature exists.
+ Feature:       meba
+ License path:  C:\Users\Imran\AppData\Local\Temp\\3557d2ce-d5c7-42a4-81d5-cbc753ee28cc;
+ FlexNet Licensing error:-5,357
+
+
+ Ansys Mechanical Enterprise Academic Student      
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *         ANSYS MAPDL 2027 R1          LEGAL NOTICES          *
+ ***************************************************************
+ *                                                             *
+ * Copyright (c) 2026 Synopsys, Inc. and ANSYS, Inc.           *
+ * All rights reserved.                                        *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of Ansys, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the Ansys, Inc. online documentation or the Ansys, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * Ansys, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * Ansys, Inc. is a UL registered                              *
+ * ISO 9001:2015 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the Ansys, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the Ansys, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ 2027 R1 
+     
+ Point Releases and Patches installed:   
+     
+ Ansys, Inc. License Manager 2027 R1 
+ Discovery (full install) 2027 R1
+ Core WB Files 2027 R1   
+ CFX (includes CFD-Post) 2027 R1 
+ Chemkin 2027 R1 
+ EnSight 2027 R1 
+ FENSAP-ICE 2027 R1  
+ Fluent (includes CFD-Post) 2027 R1  
+ Polyflow Workspace 2027 R1  
+ Forte (includes EnSight) 2027 R1
+ Rocky (Base) 2027 R1
+ TurboGrid 2027 R1   
+ Speos 2027 R1   
+ SpaceClaim 2027 R1  
+ Catia, Version 5 Geometry Interface 2027 R1 
+ Speos RPC 2027 R1   
+ Speos HPC 2027 R1   
+ Zemax OpticStudio 2027 R1   
+ optiSLang UI 2027 R1
+ Dynamic Reporting 2027 R1   
+ Aqwa 2027 R1
+ Autodyn 2027 R1 
+ Material Calibration App 2027 R1
+ Mechanical APDL 2027 R1 
+ Mechanical Products (includes Mechanical APDL) 2027 R1  
+ Motion 2027 R1  
+ Academic Student 2027 R1
+ ACIS Geometry Interface 2027 R1 
+ AutoCAD Geometry Interface 2027 R1  
+ Catia, Version 4 Geometry Interface 2027 R1 
+ Catia, Version 6 Geometry Interface 2027 R1 
+ Creo Elements/Direct Modeling Geometry Interface 2027 R1
+ Creo Parametric Geometry Interface 2027 R1  
+ Inventor Geometry Interface 2027 R1 
+ JTOpen Geometry Interface 2027 R1   
+ NX Geometry Interface 2027 R1   
+ Parasolid Geometry Interface  2027 R1   
+ Solid Edge Geometry Interface 2027 R1   
+ SOLIDWORKS Geometry Interface 2027 R1   
+
+
+          *****  MAPDL COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = post                                                                                                                                                                                                                                                    
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+  SHARED MEMORY PARALLEL REQUESTED
+    SINGLE PROCESS WITH SINGLE THREAD REQUESTED
+    TOTAL OF     1 CORES REQUESTED
+  INPUT FILE NAME              = C:\DDrive\Imran\METU\Coursework\CE587 - Strucutral Optimization\HW3-validation\ansys\evidence\quality8\postprocess_mid.inp
+  OUTPUT FILE NAME             = C:\DDrive\Imran\METU\Coursework\CE587 - Strucutral Optimization\HW3-validation\ansys\evidence\quality8\postprocess.out
+
+ RELEASE= 2027 R1              BUILD= 27.1      UP20261109   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=post  23:12:36  DEC 22, 2026  Elapsed Time=       0.141
+
+     1  /POST1  
+     2  FILE,file,rst   
+     3  SET,LAST
+     4  ALLSEL,ALL  
+     5  PRRSOL  
+     6  NSEL,S,LOC,Y,0  
+     7  *GET,NN,NODE,0,COUNT
+     8  *GET,ID,NODE,0,NUM,MIN  
+     9  *CFOPEN,midspan,csv 
+    10  *VWRITE 
+    11  ('node,r,z,hoop_pa,hoop_strain')
+    12  *DO,K,1,NN  
+    13  *GET,XV,NODE,ID,LOC,X   
+    14  *GET,YV,NODE,ID,LOC,Y   
+    15  *GET,SV,NODE,ID,S,Z 
+    16  *GET,EV,NODE,ID,EPEL,Z  
+    17  *VWRITE,ID,XV,YV,SV,EV  
+    18  (F10.0,4(',',E23.15))   
+    19  *GET,ID,NODE,ID,NXTH
+    20  *ENDDO  
+    21  *CFCLOS 
+    22  ALLSEL,ALL  
+    23  NSEL,S,LOC,Y,3.9,4.03   
+    24  NSORT,S,Z,0,0   
+    25  *GET,SMAX,SORT,0,MAX
+    26  *CFOPEN,peak,txt
+    27  *VWRITE,SMAX
+    28  (E23.15)
+    29  *CFCLOS 
+    30  ALLSEL,ALL  
+    31  FINISH  
+    32      
+
+ RUN SETUP PROCEDURE FROM FILE= C:\Program Files\ANSYS Inc\ANSYS Student\v271\Ansys\apdl\start.ans
+
+ /INPUT FILE= C:\Program Files\ANSYS Inc\ANSYS Student\v271\Ansys\apdl\start.ans  LINE=       0
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2027 R1          27.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   23:12:36  DEC 22, 2026 Elapsed Time=      3.648
+
+                                                                               
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            ELAPSED TIME =       3.648   TIME= 23:12:36
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+ DATA FILE CHANGED TO FILE= file.rst
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+  *****  geometry obtained from result file  *****
+
+ title(1)=--CE587 closed-end axisymmetric vessel                              
+ title(2)=                                                                    
+ Maximum Element Type     =           1
+ Maximum Real Constant Set=           0
+ Maximum Coordinate System=           0
+ Maximum Node Number      =        7317
+ Maximum Element Number   =        6496
+ Maximum Material Number  =           1
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE= --CE587 closed-end axisymmetric vessel                                  
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ PRINT REACTION SOLUTIONS PER NODE
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2027 R1          27.1     ***
+ Ansys Mechanical Enterprise Academic Student      
+ 01055371  VERSION=WINDOWS x64   23:12:36  DEC 22, 2026 Elapsed Time=      3.770
+
+ --CE587 closed-end axisymmetric vessel                                        
+
+
+ 
+  ***** POST1 TOTAL REACTION SOLUTION LISTING *****                            
+ 
+  LOAD STEP=     1  SUBSTEP=     1                                             
+   TIME=    1.0000      LOAD CASE=   0                                         
+ 
+  THE FOLLOWING X,Y,Z SOLUTIONS ARE IN THE GLOBAL COORDINATE SYSTEM            
+ 
+    NODE       FX           FY    
+       1              -0.67858E+006
+       2              -0.13586E+007
+       3              -0.13615E+007
+       4              -0.13643E+007
+       5              -0.13672E+007
+       6              -0.13700E+007
+       7              -0.13729E+007
+       8              -0.13757E+007
+       9              -0.68861E+006
+    5797   951.38     
+    5966  -35.151     
+    6135   17.681     
+    6304   6.1894     
+    6473  0.17061E-006
+    6642  -6.1894     
+    6811  -17.681     
+    6980   35.151     
+    7149  -951.38     
+
+ TOTAL VALUES
+ VALUE  -0.42962E-007-0.10937E+008
+
+ SELECT       FOR ITEM=LOC  COMPONENT=Y     BETWEEN  0.0000     AND   0.0000    
+   KABS=  0.  TOLERANCE= 0.100000E-05
+
+          9  NODES (OF       7317  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ *GET  NN        FROM  NODE  ITEM=COUN       VALUE=  9.00000000     
+
+ *GET  ID        FROM  NODE  ITEM=NUM  MIN   VALUE=  1.00000000     
+
+ OPENED FILE= midspan.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= K FROM  1.0000     TO  9.0000     BY  1.0000    
+
+ *GET  XV        FROM  NODE         1  ITEM=LOC  X     VALUE= 0.997355701     
+
+ *GET  YV        FROM  NODE         1  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  SV        FROM  NODE      1  ITEM=S    Z     VALUE=  210110160.    
+
+ *GET  EV        FROM  NODE      1  ITEM=EPEL Z     VALUE= 0.857557345E-03
+
+ *GET  ID        FROM  NODE         1  ITEM=NXTH       VALUE=  2.00000000     
+
+ *ENDDO  INDEX= K                               
+
+  COMMAND FILE CLOSED 
+
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ SELECT       FOR ITEM=LOC  COMPONENT=Y     BETWEEN  3.9000     AND   4.0300    
+   KABS=  0.  TOLERANCE= 0.130000E-08
+
+       1692  NODES (OF       7317  DEFINED) SELECTED BY  NSEL  COMMAND.
+
+ SORT ON ITEM=S     COMPONENT=Z     ORDER= 0  KABS= 0  NMAX=    7317
+
+ SORT COMPLETED FOR    1692 VALUES.
+
+ *GET  SMAX      FROM  SORT  ITEM=MAX        VALUE= 0.276325453E+10
+
+ OPENED FILE= peak.txt FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  ELAPSED TIME =         4.418
+
+
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+ PURGE ALL SOLUTION AND POST DATA
+ SAVE ALL MODEL DATA
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= post.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
++--------------------- M A P D L   S T A T I S T I C S ------------------------+
+
+Release: 2027 R1            Build: 27.1       Update: UP20261109   Platform: WINDOWS x64 
+Date Run: 12/22/2026   Time: 23:12     Process ID: 2400
+Operating System: Windows 11  (Build: 26300)
+
+Processor Model: AMD Ryzen 9 6900HS with Radeon Graphics
+
+Compiler: Intel(R) oneAPI Fortran Compiler Version 20250302  (Build: 20260112)
+          Intel(R) oneAPI C/C++ Compiler Version 20250302
+          AOCL-BLAS 5.3.0 Build 20260619
+          Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007
+
+Number of machines requested            :    1
+Total number of cores available         :   16
+Number of physical cores available      :    8
+Number of processes requested           :    1
+Number of threads per process requested :    1
+Total number of cores requested         :    1 (Shared Memory Parallel)                    
+
+GPU Acceleration: Not Requested
+
+Job Name: post
+Input File: postprocess_mid.inp
+Working Directory: C:\DDrive\Imran\METU\Coursework\CE587 - Strucutral Optimization\HW3-validation\ansys\evidence\quality8
+
+Total CPU time for main thread                    :        1.4 seconds
+Total CPU time summed for all threads             :        1.2 seconds
+
+Elapsed time spent obtaining a license            :        3.4 seconds
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.0 seconds
+Elapsed time in element formation & assembly      :        0.0 seconds
+Elapsed time in equation solver                   :        0.0 seconds
+Elapsed time in element result calculations       :        0.0 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.8 seconds
+ 
+
+Sum of disk space used on all processes           :        2.9 MB
+
+Sum of memory used on all processes               :       28.0 MB
+Sum of memory allocated on all processes          :     2304.0 MB
+Physical memory available                         :         15 GB
+Total amount of I/O written to disk               :        0.0 GB
+Total amount of I/O read from disk                :        0.0 GB
+
++------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2027 R1         Build 27.1         UP20261109    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)  1024 MB     Scratch Memory Requested      1024 MB |
+ |  Maximum Database Used      14 MB     Maximum Scratch Memory Used     14 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =          1.188       Time  =  23:12:48          |
+ |        Elapsed Time (sec) =         15.724       Date  =  12/22/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*

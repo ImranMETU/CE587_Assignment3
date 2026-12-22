@@ -1,0 +1,3 @@
+start,exitflag,iterations,first_order_optimality,constraint_violation
+1,1,6,4.30211422042248e-16,2.22044604925031e-16
+2,1,9,4.30211422042248e-16,2.22044604925031e-16
